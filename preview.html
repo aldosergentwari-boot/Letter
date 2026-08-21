@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letter Preview</title>
+  <link rel="icon" type="image/ico" href="mail.ico">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #bde0fe, #a2d2ff);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      width: 750px;
+      max-width: 95%;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .title {
+      text-align: center;
+      color: #023e8a;
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 25px;
+      text-transform: capitalize ;
+    }
+
+    .sender-date {
+      text-align: right;
+      margin-bottom: 30px;
+      white-space: pre-line;
+    }
+
+    .receiver {
+      text-align: left;
+      white-space: pre-line;
+      margin-bottom: 20px;
+    }
+
+    .re-line {
+      text-decoration: underline;
+      font-weight: bold;
+      margin: 20px 0 15px 0;
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .closing {
+      margin-top: 25px;
+      margin-bottom: 45px; /* 🟩 Umwanya wongewe hagati ya Closing na Signature */
+    } 
+
+    .button-area {
+      text-align: center;
+      margin-top: 10px;
+      padding-bottom: 40px;
+    }
+
+    button {
+      background: #0077b6;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 5px;
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      background: #023e8a;
+    }
+
+    .back-btn {
+      background: #adb5bd;
+      color: black;
+    }
+
+    /* 🔒 Hide this only in PDF export */
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="previewArea">
+    <!-- ✅ Title igaragara muri Preview gusa -->
+    <div class="title no-print">Letter Preview</div>
+
+    <div id="letterContent"></div>
+  </div>
+
+  <div class="button-area">
+    <button class="back-btn" onclick="window.location.href='letter.html'">⬅ Edit</button>
+    <button onclick="downloadPDF()">⬇ Download PDF</button>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem('letterData')) || {};
+
+    const letterHTML = `
+      <div class="sender-date">
+        ${data.senderAddress ? data.senderAddress + "<br>" : ""}
+        ${data.date ? data.date : ""}
+      </div>
+
+      ${data.receiverAddress ? `<div class="receiver">${data.receiverAddress}</div>` : ""}
+
+      ${data.salutation ? `<div class="section"><strong>${data.salutation}</strong></div>` : ""}
+
+      ${data.re ? `<div class="re-line">R.E: ${data.re}</div>` : ""}
+
+      ${data.intro ? `<div class="section">${data.intro.replace(/\n/g, "<br>")}</div>` : ""}
+      ${data.body ? `<div class="section">${data.body.replace(/\n/g, "<br>")}</div>` : ""}
+      ${data.conclusion ? `<div class="section">${data.conclusion.replace(/\n/g, "<br>")}</div>` : ""}
+
+      ${data.closing ? `<div class="closing"><strong>${data.closing}</strong></div>` : ""}
+      <div class="signature-block">
+      ${data.signature ? `<div>${data.signature}</div>` : ""}
+      ${data.name ? `<div><strong>${data.name}</strong></div>` : ""}
+    `;
+
+    document.getElementById("letterContent").innerHTML = letterHTML;
+
+    // ✅ PDF download without the "Letter Preview" title
+    async function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const preview = document.getElementById("previewArea");
+      const title = document.querySelector(".no-print");
+
+      // 🕶 Hide the title before taking screenshot
+      if (title) title.classList.add("hidden");
+
+      const canvas = await html2canvas(preview, { scale: 2 });
+      const imgData = canvas.toDataURL("image/png");
+
+      const pdf = new jsPDF("p", "pt", "a4");
+      const imgWidth = 595.28;
+      const pageHeight = 841.89;
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      let heightLeft = imgHeight;
+      let position = 0;
+
+      pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+
+      pdf.save("Letter_Preview.pdf");
+
+      // ♻️ Re-show the title after saving
+      if (title) title.classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>

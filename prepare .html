@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prepare a Letter</title>
+  <link rel="icon" type="image/ico" href="mail .ico">
+  <style>
+    body {
+      background: linear-gradient(135deg, #0078d7, #068ef0);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 42px;
+      color: white;
+      animation: fadeInDown 1s ease-in-out;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 20px;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      max-width: 600px;
+      color: white;
+      margin-bottom: 40px;
+      opacity: 1;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    button {
+      padding: 15px 35px;
+      background: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 18px;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+      animation: pulse 2s infinite;
+    }
+
+    button:hover {
+      background: #023e8a;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0,119,182,0.7); }
+      70% { box-shadow: 0 0 0 20px rgba(0,119,182,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,119,182,0); }
+    }
+
+  </style>
+</head>
+<body>
+    <div class="container">
+<h1>Welcome to the Letter Creator</h1>
+    <p>Create a professional letter easily. Just click below to start preparing your own letter format instantly!</p>
+  <button onclick="window.location.href='letter.html'">📝 Prepare a Letter</button>
+    </div>
+  
+</body>
+</html>

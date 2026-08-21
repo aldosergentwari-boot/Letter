@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letter Form</title>
+  <link rel="icon" type="image/ico" href="pen.jpg">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #bde0fe, #a2d2ff);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      width: 900px;
+      max-width: 500%;
+    }
+
+    h2 {
+      text-align: center;
+      color: #023e8a;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      font-size: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+      margin-bottom: 15px;
+    }
+
+    textarea {
+      resize: vertical;
+      height: 80px;
+    }
+
+    .button-preview {
+      background: #0077b6;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .button-preview:hover {
+      background: #023e8a;
+    }
+
+    .back-btn {
+      background: #adb5bd;
+      color: black;
+      margin-right: 10px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Letter Format</h2>
+
+    <!-- Sender Address -->
+    <label>Sender’s Address:</label>
+    <textarea id="senderAddress" placeholder="Enter the sender's address"></textarea>
+
+    <!-- Date -->
+    <label>Date:</label>
+    <input type="date" id="date">
+
+    <!-- Receiver Address -->
+    <label>Receiver’s Address:</label>
+    <textarea id="receiverAddress" placeholder="Enter the receiver's address"></textarea>
+
+    <!-- Salutation / Greetings -->
+    <label>Salutation / Greetings:</label>
+    <select id="salutationSelect" onchange="toggleOtherSalutation()">
+      <option value="">-- Select Greeting --</option>
+      <option value="Dear Sir,">Dear Sir,</option>
+      <option value="Dear Mr.,">Dear Mr.,</option>
+      <option value="Dear Madam,">Dear Madam,</option>
+      <option value="Dear Ms.,">Dear Ms.,</option>
+      <option value="Dear Sir or Madam,">Dear Sir or Madam,</option>
+      <option value="Dear Mr. or Ms.,">Dear Mr. or Ms.,</option>
+      <option value="Dear Dr.,">Dear Dr.,</option>
+      <option value="Dear Professor,">Dear Professor,</option>
+      <option value="To whom it may concern,">To whom it may concern,</option>
+      <option value="Greetings,">Greetings,</option>
+      <option value="Other">Other (Custom)</option>
+    </select>
+    <input type="text" id="salutationOther" placeholder="Enter your custom greeting..." style="display:none;">
+
+    <!-- R.E -->
+    <label>R.E:</label>
+    <input type="text" id="re" placeholder="Enter the subject here">
+
+    <!-- Introduction -->
+    <label>Introduction:</label>
+    <textarea id="intro" placeholder="Write your introduction here"></textarea>
+
+    <!-- Body -->
+    <label>Body:</label>
+    <textarea id="body" placeholder="Write your main body content"></textarea>
+
+    <!-- Conclusion -->
+    <label>Conclusion:</label>
+    <textarea id="conclusion" placeholder="Write your conclusion"></textarea>
+
+    <!-- Closing -->
+    <label>Closing:</label>
+    <select id="closingSelect" onchange="toggleOtherClosing()">
+      <option value="">-- Select Closing --</option>
+      <option value="Yours sincerely,">Yours sincerely,</option>
+      <option value="Yours faithfully,">Yours faithfully,</option>
+      <option value="Best regards,">Best regards,</option>
+      <option value="Kind regards,">Kind regards,</option>
+      <option value="Other">Other (Custom)</option>
+    </select>
+    <input type="text" id="closingOther" placeholder="Enter your own closing..." style="display:none;">
+
+    <!-- Signature -->
+    <label>Signature:</label>
+    <input type="text" id="signature" placeholder="Your signature">
+
+    <!-- Name -->
+    <label>Name:</label>
+    <input type="text" id="name" placeholder="Your full name">
+
+    <div style="text-align:center;">
+      <button class="back-btn" onclick="window.location.href='prepare .html'">⬅ Back</button>
+      <button class="button-preview" onclick="previewLetter()">Preview</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleOtherSalutation() {
+      const select = document.getElementById("salutationSelect");
+      const otherInput = document.getElementById("salutationOther");
+      otherInput.style.display = (select.value === "Other") ? "block" : "none";
+    }
+
+    function toggleOtherClosing() {
+      const select = document.getElementById("closingSelect");
+      const otherInput = document.getElementById("closingOther");
+      otherInput.style.display = (select.value === "Other") ? "block" : "none";
+    }
+
+    function previewLetter() {
+      let salutation = document.getElementById('salutationSelect').value;
+      if (salutation === "Other") salutation = document.getElementById('salutationOther').value;
+
+      let closing = document.getElementById('closingSelect').value;
+      if (closing === "Other") closing = document.getElementById('closingOther').value;
+
+      const data = {
+        senderAddress: document.getElementById('senderAddress').value,
+        date: document.getElementById('date').value,
+        receiverAddress: document.getElementById('receiverAddress').value,
+        salutation,
+        re: document.getElementById('re').value,
+        intro: document.getElementById('intro').value,
+        body: document.getElementById('body').value,
+        conclusion: document.getElementById('conclusion').value,
+        closing,
+        signature: document.getElementById('signature').value,
+        name: document.getElementById('name').value
+      };
+
+      localStorage.setItem('letterData', JSON.stringify(data));
+      window.location.href = 'preview.html';
+    }
+  </script>
+
+</body>
+</html>
